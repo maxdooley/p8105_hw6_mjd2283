@@ -122,7 +122,6 @@ boot_results =
 ```
 
 
-
 #Problem 3
 
 ```{r, message = FALSE}
