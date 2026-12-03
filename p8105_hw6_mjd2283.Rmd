@@ -25,7 +25,18 @@ homicide_df =
   select(city_state, resolved, victim_age, victim_race, victim_sex)
 
 
-
+homicide_df
   
+```
+#Baltimore model logistic regression
+
+```{r}
+
+fit_baltimore = 
+  homicide_df |> 
+  filter(city_state == "Baltimore, MD") |> 
+  glm(resolved ~ victim_age + victim_sex + victim_race, data = _, family = binomial())
+
+
 ```
 
