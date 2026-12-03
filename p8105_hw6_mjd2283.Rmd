@@ -142,7 +142,9 @@ boot_results |>
   knitr::kable(digits = 3)
 ```
 
+The distribution for r squared is about symmetric with slight tails on either side. Its centered around 0.915. 95% CI is (0.894,0.928)
 
+The distribution of beta1 / beta2 is concentrated near zero but has an extremely heavy tail. Small prcp could cause these data points. 95% CI is very wide (-5650.6, 3837.2)
 
 #Problem 3
 
