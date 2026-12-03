@@ -70,6 +70,23 @@ filter(term == "victim_sexMale") |>
 
 city_df |> 
   knitr::kable(digits = 3)
+```
+
+```{r, fig.width = 10, fig.height = 6}
+
+city_df |> 
+  arrange(OR) |> 
+  mutate(city_state = fct_inorder(city_state)) |> 
+  ggplot(aes(x = city_state, y = OR)) + 
+  geom_point() + 
+  geom_errorbar(aes(ymin = ci_lower, ymax = ci_upper)) + 
+  geom_hline(yintercept = 1, linetype = "dashed", color = "red") + 
+  labs(
+    title = "Adjusted OR for Solving Homicides comparing Male vs Female Victims",
+    x = "City",
+    y = "Adjusted OR (95% CI)") + 
+  theme(axis.text.x = element_text(angle = 80, hjust = 1))
+```
 
 ```
 
