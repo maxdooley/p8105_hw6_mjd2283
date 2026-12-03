@@ -121,6 +121,28 @@ boot_results =
   mutate(beta_ratio = tmin / prcp)
 ```
 
+```{r}
+boot_results |>
+  ggplot(aes(x = r.squared)) +
+  geom_density()
+
+boot_results |>
+  ggplot(aes(x = beta_ratio)) +
+  geom_density()
+
+boot_results |>
+  pivot_longer(
+    c(r.squared, beta_ratio),
+    names_to = "quantity",
+    values_to = "estimate") |>
+  group_by(quantity) |>
+  summarize(
+    ci_lower = quantile(estimate, 0.025),
+    ci_upper = quantile(estimate, 0.975)) |>
+  knitr::kable(digits = 3)
+```
+
+
 
 #Problem 3
 
