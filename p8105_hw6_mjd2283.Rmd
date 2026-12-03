@@ -154,7 +154,22 @@ There is no missing data, and the dataframe is above.
 ```{r}
 birth_weight_mod = lm(bwt ~ bhead + blength + gaweeks + babysex + delwt + ppwt + smoken + mrace + fincome, data = birthweight_df)
 
+birth_weight_mod 
 ```
 
 I chose covariates that would likely influence this outcome as well as those that I was interested in seeing if there could be a relationship. These included sex, head circumference, length, mother's weight at delivery, mother's pre-pregnancy weight, smoking during pregnancy, gestational age, mother's race, and family income.
+
+```{r}
+birthweight_df |>
+  modelr::add_predictions(birth_weight_mod) |>
+  modelr::add_residuals(birth_weight_mod) |>
+  ggplot(aes(x = pred, y = resid)) +
+  geom_point(alpha = .3) +
+  labs(
+    title = "Residuals vs. Fitted Values from Prediction Model",
+    x = "Fitted Birthweight (grams)",
+    y = "Residual (grams)")
+
+```
+
 
