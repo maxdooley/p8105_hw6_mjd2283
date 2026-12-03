@@ -127,9 +127,34 @@ boot_results =
 ```{r, message = FALSE}
 
 birthweight_df =
-  read_csv("data/birthweight.csv")
+  read_csv("data/birthweight.csv") |>
+  janitor::clean_names() |>
+  mutate(
+    babysex = case_match(babysex, 1 ~ "male", 2 ~ "female"),
+    malform = case_match(malform, 0 ~ "absent", 1 ~ "present"),
+    frace = case_match(frace, 1 ~ "White", 2 ~ "Black", 3 ~ "Asian",
+                       4 ~ "Puerto Rican", 8 ~ "Other", 9 ~ "Unknown"),
+    mrace = case_match(mrace, 1 ~ "White", 2 ~ "Black", 3 ~ "Asian",
+                       4 ~ "Puerto Rican", 8 ~ "Other"),
+    babysex = as.factor(babysex),
+    frace = fct_infreq(as.factor(frace)),
+    mrace = fct_infreq(as.factor(mrace)),
+    malform = as.factor(malform))
+
+sum(is.na(birthweight_df))
   
 birthweight_df
 ```
 
+
+There is no missing data, and the dataframe is above. 
+
+#Regression Model
+
+```{r}
+birth_weight_mod = lm(bwt ~ bhead + blength + gaweeks + babysex + delwt + ppwt + smoken + mrace + fincome, data = birthweight_df)
+
+```
+
+I chose covariates that would likely influence this outcome as well as those that I was interested in seeing if there could be a relationship. These included sex, head circumference, length, mother's weight at delivery, mother's pre-pregnancy weight, smoking during pregnancy, gestational age, mother's race, and family income.
 
