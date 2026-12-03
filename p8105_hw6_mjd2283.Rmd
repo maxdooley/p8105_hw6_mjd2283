@@ -46,7 +46,7 @@ fit_baltimore |>
   select(term, log_OR = estimate, OR, ci_lower, ci_upper) |>
   knitr::kable(digits = 3)
 
-
-
 ```
+In Baltimore, the odds of homicide being solved are lower for male victims than for female victims (OR = 0.426), holding victim_age and race constant. The confidence interval excludes 1.
+
 
