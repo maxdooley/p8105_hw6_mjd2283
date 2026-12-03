@@ -54,7 +54,7 @@ In Baltimore, the odds of homicide being solved are lower for male victims than 
 
 ```{r}
 city_df = 
-  homicides_df |> 
+  homicide_df |> 
   nest(data = -city_state) |> 
   mutate(
     models = map(data, \(df) glm(resolved ~ victim_age + victim_sex + victim_race, 
