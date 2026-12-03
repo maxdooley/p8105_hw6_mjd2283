@@ -49,4 +49,19 @@ fit_baltimore |>
 ```
 In Baltimore, the odds of homicide being solved are lower for male victims than for female victims (OR = 0.426), holding victim_age and race constant. The confidence interval excludes 1.
 
+#All cities logistic regression
+
+```{r}
+city_df = 
+  homicides_df |> 
+  nest(data = -city_state) |> 
+  mutate(
+    models = map(data, \(df) glm(resolved ~ victim_age + victim_sex + victim_race, 
+                                 data = df, family = binomial())),
+    results = map(models, broom::tidy)) |> 
+  select(-data, -models) |> 
+  unnest(results) |> 
+```
+
+
 
