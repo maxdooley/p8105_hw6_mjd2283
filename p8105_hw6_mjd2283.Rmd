@@ -177,6 +177,19 @@ cv_df =
   mutate(
     train = map(train, as_tibble),
     test = map(test, as_tibble))
+
+cv_df =
+  cv_df |>
+  mutate(
+    birth_weight_mod = map(train, \(df) lm(bwt ~ bhead + blength + gaweeks + babysex + delwt + 
+                                             ppwt + smoken + mrace + fincome, data = df)),
+    main_mod = map(train, \(df) lm(bwt ~ blength + gaweeks, data = df)),
+    interaction_mod = map(train, \(df) lm(bwt ~ bhead * blength * babysex, data = df))) |>
+  mutate(
+    rmse_proposed = map2_dbl(birth_weight_mod, test, \(mod, df) rmse(model = mod, data = df)),
+    rmse_main = map2_dbl(main_mod, test, \(mod, df) rmse(model = mod, data = df)),
+    rmse_interaction = map2_dbl(interaction_mod, test, \(mod, df) rmse(model = mod, data = df)))
+
 ```
 
 
