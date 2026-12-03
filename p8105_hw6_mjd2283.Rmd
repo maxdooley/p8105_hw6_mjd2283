@@ -37,6 +37,16 @@ fit_baltimore =
   filter(city_state == "Baltimore, MD") |> 
   glm(resolved ~ victim_age + victim_sex + victim_race, data = _, family = binomial())
 
+fit_baltimore |> 
+  broom::tidy() |> 
+  mutate(
+    OR = exp(estimate),
+    ci_lower = exp(estimate - 1.96 * std.error),
+    ci_upper = exp(estimate + 1.96 * std.error)) |>   
+  select(term, log_OR = estimate, OR, ci_lower, ci_upper) |>
+  knitr::kable(digits = 3)
+
+
 
 ```
 
