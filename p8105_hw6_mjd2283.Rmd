@@ -171,5 +171,13 @@ birthweight_df |>
     y = "Residual (grams)")
 
 ```
+```{r}
+cv_df =
+  crossv_mc(birthweight_df, 100) |>
+  mutate(
+    train = map(train, as_tibble),
+    test = map(test, as_tibble))
+```
+
 
 
