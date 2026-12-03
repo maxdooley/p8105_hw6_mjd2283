@@ -4,11 +4,12 @@ author: "Max"
 date: "2026-12-03"
 output: github_document
 ---
-
+#Problem 1
 ```{r, message = FALSE}
 
 library(tidyverse)
 library(p8105.datasets)
+library(modelr)
 
 set.seed(1)
 
@@ -86,10 +87,46 @@ city_df |>
     x = "City",
     y = "Adjusted OR (95% CI)") + 
   theme(axis.text.x = element_text(angle = 80, hjust = 1))
-```
+
+#added geom_hline to show clearly where the y int = 1
+#used fig.width and fig.height 
 
 ```
+
 In most cities, the OR is below 1 showing that homicides with male victims are less likely to be solved than those with female victims, adjusting for the other covariates age and race. If the CI includes the null value of 1 though, these results can be due to chance. New York had the lowest OR, and Albuquerque had the highest OR. The conifdence intervals for the higher ORs have larger ranges showing less certainty of the true relationship, could be due to less data available. 
+
+#Problem 2
+
+```{r}
+
+data("weather_df")
+
+central_park_df =
+  weather_df |>
+  filter(name == "CentralPark_NY") |>
+  select(tmax, tmin, prcp)
+
+```
+
+```{r}
+boot_results =
+  central_park_df |>
+  modelr::bootstrap(n = 5000) |>
+  mutate(
+    models = map(strap, \(df) lm(tmax ~ tmin + prcp, data = df)),
+    glance_res = map(models, broom::glance),
+    tidy_res = map(models, broom::tidy)) |>
+  select(.id, glance_res, tidy_res) |>
+  unnest(glance_res) |>
+  select(.id, r.squared, tidy_res) |>
+  unnest(tidy_res) |>
+  select(.id, r.squared, term, estimate) |>
+  pivot_wider(names_from = term, values_from = estimate) |>
+  mutate(beta_ratio = tmin / prcp)
+```
+
+
+
 
 
 
