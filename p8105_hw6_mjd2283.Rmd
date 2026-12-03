@@ -6,14 +6,26 @@ output: github_document
 ---
 
 ```{r, message = FALSE}
-baltimore_df = 
-  read_csv("homicide-data.csv", na = c("", "NA", "Unknown")) |> 
+
+library(tidyverse)
+library(p8105.datasets)
+
+set.seed(1)
+
+homicide_df = 
+  read_csv("data/homicide-data.csv", na = c("", "NA", "Unknown")) |> 
   mutate(
-    city_state = str_c(city, "," , state),
+    city_state = str_c(city, ", ", state),
     resolved = as.numeric(disposition == "Closed by arrest"),
-    victim_age = as.numeric(victim_age),
-    victim_race = fct_relevel(victim_race, "White")) |> 
-  
+    victim_age = as.numeric(victim_age)) |> 
+  filter(
+    !(city_state %in% c("Dallas, TX", "Phoenix, AZ", "Kansas City, MO", "Tulsa, AL")),
+    victim_race %in% c("White", "Black")) |>
+  mutate(victim_race = fct_relevel(victim_race, "White")) |>
+  select(city_state, resolved, victim_age, victim_race, victim_sex)
+
+
+
   
 ```
 
