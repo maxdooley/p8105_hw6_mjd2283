@@ -98,7 +98,6 @@ In most cities, the OR is below 1 showing that homicides with male victims are l
 #Problem 2
 
 ```{r}
-
 data("weather_df")
 
 central_park_df =
@@ -106,9 +105,6 @@ central_park_df =
   filter(name == "CentralPark_NY") |>
   select(tmax, tmin, prcp)
 
-```
-
-```{r}
 boot_results =
   central_park_df |>
   modelr::bootstrap(n = 5000) |>
@@ -127,6 +123,14 @@ boot_results =
 
 
 
+#Problem 3
 
+```{r, message = FALSE}
+
+birthweight_df =
+  read_csv("data/birthweight.csv")
+  
+birthweight_df
+```
 
 
